@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087a52">
+<title>Ober Bank | Protótipo</title>
+<style>
+:root{--green:#087a52;--green2:#0da875;--mint:#e9f7f0;--ink:#172b24;--muted:#718078;--bg:#f4f8f5;--line:#e5eee8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 24px 45px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:23px;letter-spacing:-.7px}
+.mark{width:39px;height:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:22px}
+.pill{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:30px;color:var(--muted);font-size:12px}
+.welcome{margin-bottom:22px}.welcome h1{font-size:27px;margin:0 0 7px}.welcome p{color:var(--muted);margin:0;font-size:14px}
+.notice{padding:13px 16px;background:#fff7df;border:1px solid #f4e6b6;color:#755719;border-radius:13px;font-size:12px;line-height:1.5;margin:20px 0}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.balance{background:linear-gradient(125deg,#076c49,#0da875);color:white;border-radius:23px;padding:27px;min-height:220px;box-shadow:0 15px 32px #087a5224}
+.balance-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.9}
+.amount{font-size:37px;font-weight:800;letter-spacing:-1px;margin:21px 0 9px}
+.balance small{opacity:.8}.balance-foot{display:flex;justify-content:space-between;margin-top:27px;font-size:12px;opacity:.85}
+.panel{background:white;border:1px solid var(--line);border-radius:21px;padding:23px}
+.panel h2{font-size:16px;margin:0 0 18px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{border:0;background:var(--mint);border-radius:14px;padding:16px 7px;color:var(--green);font-weight:750;font-size:12px;cursor:pointer}
+.action span{display:block;font-size:22px;margin-bottom:8px}
+.action:hover{background:#d9f0e4}
+.bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:18px}
+.item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);gap:10px;font-size:13px}
+.item:last-child{border:0}.left{display:flex;align-items:center;gap:11px}.ico{width:38px;height:38px;border-radius:12px;background:#f0f6f2;display:grid;place-items:center}
+.name{font-weight:700}.date{font-size:11px;color:var(--muted);margin-top:4px}.negative{font-weight:750}.positive{font-weight:750;color:var(--green)}
+.goal{background:var(--mint);border-radius:14px;padding:15px}.goal-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.track{height:7px;background:#d4e8dc;border-radius:8px;margin:13px 0 8px;overflow:hidden}.track i{display:block;width:55%;height:100%;background:var(--green);border-radius:8px}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;color:#8a978f;font-size:11px;margin-top:26px}
+.modal{display:none;position:fixed;inset:0;background:#10251dcc;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.dialog{background:white;padding:25px;border-radius:19px;width:min(100%,390px)}
+.dialog h2{margin:0 0 10px}.dialog button{border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:#edf3ef;color:var(--ink);margin-left:7px}
+@media(max-width:760px){.wrap{padding:20px 15px}.grid,.bottom{grid-template-columns:1fr}header{align-items:flex-start}.amount{font-size:32px}.pill{max-width:155px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">O</div> ober bank</div>
+  <div class="pill">Protótipo • Ambiente de demonstração</div>
+</header>
+<section class="welcome">
+  <h1>Bem-vindo ao Ober Bank</h1>
+  <p>Uma nova experiência financeira, simples e transparente.</p>
+</section>
+<div class="notice"><b>Importante:</b> este é um protótipo visual. Não é uma instituição financeira autorizada, não abre contas reais e não realiza Pix, pagamentos ou transferências. Não insira senhas, documentos ou dados bancários.</div>
+<section class="grid">
+  <div class="balance">
+    <div class="balance-top"><span>Saldo disponível • fictício</span><span>◉</span></div>
+    <div class="amount">R$ 2.450,00</div>
+    <small>Valor ilustrativo — sem dinheiro real</small>
+    <div class="balance-foot"><span>Conta de demonstração</span><span>OBER BANK</span></div>
+  </div>
+  <div class="panel">
+    <h2>Acesso rápido</h2>
+    <div class="actions">
+      <button class="action" onclick="showInfo('Pix')"><span>⇄</span>Pix</button>
+      <button class="action" onclick="showInfo('Pagamentos')"><span>▤</span>Pagar</button>
+      <button class="action" onclick="showInfo('Cartões')"><span>▰</span>Cartões</button>
+    </div>
+    <p class="muted" style="margin:16px 0 0">As opções são demonstrativas e não iniciam operações financeiras.</p>
+  </div>
+</section>
+<section class="bottom">
+  <div class="panel">
+    <h2>Movimentações de exemplo</h2>
+    <div class="item"><div class="left"><div class="ico">🛒</div><div><div class="name">Mercado Exemplo</div><div class="date">Hoje • 10:25</div></div></div><span class="negative">− R$ 75,00</span></div>
+    <div class="item"><div class="left"><div class="ico">💰</div><div><div class="name">Entrada fictícia</div><div class="date">Ontem • 08:40</div></div></div><span class="positive">+ R$ 500,00</span></div>
+    <div class="item"><div class="left"><div class="ico">☕</div><div><div class="name">Café Exemplo</div><div class="date">18 dez • 16:15</div></div></div><span class="negative">− R$ 12,00</span></div>
+  </div>
+  <div class="panel">
+    <h2>Objetivo de economia</h2>
+    <div class="goal"><div class="goal-head"><span>Minha meta</span><span>55%</span></div><div class="track"><i></i></div><div class="muted">Progresso ilustrativo do protótipo.</div></div>
+    <h2 style="margin-top:22px">Sobre o projeto</h2>
+    <p class="muted">O Ober Bank está em fase de conceito. A oferta de serviços financeiros reais dependerá de estrutura jurídica, controles de segurança e autorização regulatória ou parceria adequada.</p>
+  </div>
+</section>
+<footer>Ober Bank • Protótipo de interface • Não oferece serviços financeiros</footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <div class="dialog"><h2 id="modal-title">Área demonstrativa</h2><p class="muted" id="modal-text">Esta função ainda não está conectada a serviços financeiros.</p><button class="primary" onclick="closeInfo()">Entendi</button></div>
+</div>
+<script>
+function showInfo(area){document.getElementById('modal-title').textContent=area+' — demonstração';document.getElementById('modal-text').textContent='Esta área é apenas uma prévia visual. Nenhuma operação será realizada e nenhum dado será solicitado.';document.getElementById('modal').classList.add('show')}
+function closeInfo(){document.getElementById('modal').classList.remove('show')}
+</script>
+</body>
+</html>
